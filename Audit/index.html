@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make every customer moment sing | Sasco Studios</title>
+<meta name="description" content="Customer experience audits for local businesses. See your business through customers' eyes, find the friction costing you sales, and walk away with clear, prioritized fixes.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/fontsource/fonts/open-sauce-sans@5.3.0/latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/fontsource/fonts/open-sauce-sans@5.3.0/latin-700-normal.woff2">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sauce+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: "Open Sauce Sans"; font-style: normal; font-weight: 300; font-display: swap; src: url("https://cdn.jsdelivr.net/fontsource/fonts/open-sauce-sans@5.3.0/latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "Open Sauce Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("https://cdn.jsdelivr.net/fontsource/fonts/open-sauce-sans@5.3.0/latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Open Sauce Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("https://cdn.jsdelivr.net/fontsource/fonts/open-sauce-sans@5.3.0/latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Open Sauce Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("https://cdn.jsdelivr.net/fontsource/fonts/open-sauce-sans@5.3.0/latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Open Sauce Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("https://cdn.jsdelivr.net/fontsource/fonts/open-sauce-sans@5.3.0/latin-700-normal.woff2") format("woff2"); }
+:root {
+  --green: #607549;
+  --green-deep: #4f6239;
+  --blue: #c4daf4;
+  --navy: #183b5b;
+  --red: #952727;
+  --ink: #2d2c2c;
+  --font: "Open Sauce Sans", "Open Sauce One", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; background: var(--blue); font-family: var(--font); font-size: 16px; line-height: 1.5; color: #fff; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; font-kerning: normal; font-feature-settings: "kern", "liga", "calt"; font-synthesis: none; }
+p, li { text-wrap: pretty; }
+h1, h2 { text-wrap: balance; }
+.frame { min-height: 100vh; min-height: 100svh; padding: clamp(10px, 2.2vw, 28px); display: flex; }
+.panel { flex: 1; background: var(--green); display: flex; flex-direction: column; padding: clamp(28px, 5vw, 72px); }
+.brandbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brandbar img { height: clamp(46px, 5.5vw, 72px); width: auto; display: block; }
+.grid { flex: 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; padding: clamp(28px, 4vw, 56px) 0; }
+h1 { margin: 0; font-weight: 700; font-size: clamp(2.6rem, 6vw, 5.4rem); line-height: 1.03; letter-spacing: -0.04em; }
+.sub { margin: clamp(20px, 2.4vw, 32px) 0 0; max-width: 22ch; color: var(--blue); font-weight: 300; font-size: clamp(1.45rem, 2.6vw, 2.2rem); line-height: 1.22; letter-spacing: -0.02em; }
+.checks { list-style: none; margin: clamp(24px, 3vw, 38px) 0 0; padding: 0; display: grid; gap: 14px; }
+.checks li { display: flex; align-items: center; gap: 12px; font-size: clamp(1.05rem, 1.7vw, 1.4rem); font-weight: 400; line-height: 1.3; letter-spacing: -0.01em; }
+.checks svg { flex: none; width: 22px; height: 22px; }
+.about { margin: clamp(26px, 3.2vw, 44px) 0 0; max-width: 46ch; color: rgba(255,255,255,.88); font-size: 1.02rem; line-height: 1.55; letter-spacing: -0.003em; }
+.about b { color: #fff; font-weight: 600; }
+.card { background: #fff; color: var(--ink); border-radius: 6px; padding: clamp(24px, 3vw, 40px); box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 18px 40px -20px rgba(20,30,10,.45); }
+.card h2 { margin: 0 0 8px; font-size: 1.85rem; font-weight: 600; line-height: 1.12; letter-spacing: -0.03em; color: var(--navy); }
+.card .lead { margin: 0 0 24px; color: #55544f; font-size: 1rem; line-height: 1.5; letter-spacing: -0.003em; }
+.field { margin: 0 0 16px; }
+label { display: block; margin: 0 0 7px; font-size: .875rem; font-weight: 500; line-height: 1.2; letter-spacing: .005em; color: var(--ink); }
+label .opt { color: #7a7974; font-weight: 400; }
+input[type=text], input[type=email], input[type=url], textarea { width: 100%; font: inherit; font-size: 1rem; line-height: 1.4; letter-spacing: -0.003em; color: var(--ink); background: #f7f9fc; border: 1px solid #b9c4d3; border-radius: 4px; padding: 13px 14px; }
+textarea { min-height: 116px; resize: vertical; }
+input::placeholder, textarea::placeholder { color: #838891; }
+input:focus-visible, textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 0; border-color: var(--navy); background: #fff; }
+input[aria-invalid="true"] { border-color: var(--red); }
+.err { display: none; margin: 6px 0 0; color: var(--red); font-size: .85rem; }
+.field.bad .err { display: block; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; margin-top: 6px; padding: 16px 24px; border: 0; border-radius: 999px; background: var(--navy); color: #fff; font: 600 .95rem var(--font); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: background .15s; }
+.btn:hover { background: #10304b; }
+.btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.btn[disabled] { opacity: .65; cursor: progress; }
+.fine { margin: 14px 0 0; color: #6b6a65; font-size: .8125rem; line-height: 1.45; }
+.status { margin: 14px 0 0; font-size: .95rem; line-height: 1.45; }
+.status.error { color: var(--red); }
+.status a { color: inherit; }
+.thanks { display: none; text-align: left; }
+.thanks h2 { margin-bottom: 10px; }
+.thanks p { margin: 0 0 18px; color: #3f3e3a; line-height: 1.55; }
+.card.done form { display: none; }
+.card.done .thanks { display: block; }
+.link { display: inline-flex; align-items: center; gap: 6px; color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.foot { display: flex; justify-content: flex-start; }
+.foot .learn { color: #fff; font-size: 1rem; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.foot .learn:hover { color: var(--blue); }
+:focus-visible { outline-color: #fff; }
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; }
+  .sub { max-width: none; }
+}
+</style>
+</head>
+<body>
+<div class="frame">
+  <main class="panel">
+    <header class="brandbar"><a href="https://www.sascostudios.design" target="_blank" rel="noopener" aria-label="Sasco Studios (opens in a new tab)"><img alt="Sasco Studios" src="data:image/png;base64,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"></a></header>
+
+    <div class="grid">
+      <section aria-labelledby="hed">
+        <h1 id="hed">Make every customer moment sing!</h1>
+        <p class="sub">Customer experience audits for local businesses.</p>
+        <ul class="checks">
+          <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#c4daf4"/><path d="M9.5 17.5l5.2 5.2L24.5 12" fill="none" stroke="#607549" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>See your business through customers’ eyes</li>
+          <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#c4daf4"/><path d="M9.5 17.5l5.2 5.2L24.5 12" fill="none" stroke="#607549" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Find the friction costing you sales</li>
+          <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#c4daf4"/><path d="M9.5 17.5l5.2 5.2L24.5 12" fill="none" stroke="#607549" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Walk away with clear, prioritized fixes</li>
+        </ul>
+        <p class="about"><b>Sasco Studios</b> is based in Fairfield, Connecticut, led by Krista McDonald, a proud mom to a Fairfield Ludlow musician.</p>
+      </section>
+
+      <section class="card" id="card" aria-labelledby="form-title">
+        <form id="lead" novalidate>
+          <h2 id="form-title">Hi, nice to meet you!</h2>
+          <p class="lead">Tell us a little about your business and Krista will follow up about your customer experience audit.</p>
+
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" required placeholder="Jane Smith">
+            <p class="err" id="name-err">Please enter your name.</p>
+          </div>
+          <div class="field">
+            <label for="email">Business email</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" required placeholder="jane@yourbusiness.com">
+            <p class="err" id="email-err">Please enter a valid email address.</p>
+          </div>
+          <div class="field">
+            <label for="company">Company name</label>
+            <input id="company" name="organization" type="text" autocomplete="organization" autocapitalize="words" required placeholder="Your Business, LLC">
+            <p class="err" id="company-err">Please enter your company name.</p>
+          </div>
+          <div class="field">
+            <label for="website">Website</label>
+            <input id="website" name="url" type="url" autocomplete="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" required placeholder="yourbusiness.com">
+            <p class="err" id="website-err">Please enter your website, for example yourbusiness.com.</p>
+          </div>
+          <div class="field">
+            <label for="notes">Notes <span class="opt">(optional)</span></label>
+            <textarea id="notes" name="notes" rows="3" autocomplete="off" placeholder="Anything you'd like us to know? For example, where customers get stuck or what you'd like fixed first."></textarea>
+          </div>
+
+          <div class="hp" aria-hidden="true">
+            <label for="hp_check">Leave this field empty</label>
+            <input id="hp_check" name="hp_check" type="text" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore>
+          </div>
+
+          <button class="btn" id="submit" type="submit">Request my audit</button>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+          <p class="fine">We only use your details to follow up about your audit.</p>
+        </form>
+
+        <div class="thanks" id="thanks" tabindex="-1">
+          <h2>Thank you!</h2>
+          <p>We got your details and Krista will be in touch at the email you shared. In the meantime, you can learn more about what we do.</p>
+          <a class="link" href="https://www.sascostudios.design" target="_blank" rel="noopener">Visit Sasco Studios <span aria-hidden="true">↗</span><span class="sr" style="position:absolute;left:-9999px"> (opens in a new tab)</span></a>
+        </div>
+      </section>
+    </div>
+
+    <div class="foot">
+      <a class="learn" href="https://www.sascostudios.design" target="_blank" rel="noopener">Learn more about Sasco Studios ↗<span style="position:absolute;left:-9999px"> (opens in a new tab)</span></a>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  // Paste the Google Apps Script web app URL here (see the setup steps).
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbyWGgXOa5M8OdBnEuMOt2q3Ps0DNt1O4Z9JdW4ovM6tQwhKpykcTjst7QmH-8oa05ZHQA/exec";
+  var MAIL = "krista@sascostudios.com";
+
+  var form = document.getElementById("lead");
+  var statusEl = document.getElementById("status");
+  var btn = document.getElementById("submit");
+  var card = document.getElementById("card");
+  var thanks = document.getElementById("thanks");
+
+  function normalizeSite(v) {
+    v = (v || "").trim();
+    if (!v) return "";
+    if (!/^https?:\/\//i.test(v)) v = "https://" + v;
+    try {
+      var u = new URL(v);
+      if (!/\./.test(u.hostname) || /\s/.test(u.hostname)) return "";
+      return u.href;
+    } catch (e) { return ""; }
+  }
+  function setBad(id, bad) {
+    var input = document.getElementById(id);
+    input.closest(".field").classList.toggle("bad", bad);
+    input.setAttribute("aria-invalid", bad ? "true" : "false");
+    if (bad) input.setAttribute("aria-describedby", id + "-err"); else input.removeAttribute("aria-describedby");
+  }
+  function validate() {
+    var name = document.getElementById("name").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var company = document.getElementById("company").value.trim();
+    var site = normalizeSite(document.getElementById("website").value);
+    var bad = {
+      name: !name,
+      email: !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email),
+      company: !company,
+      website: !site
+    };
+    Object.keys(bad).forEach(function (k) { setBad(k, bad[k]); });
+    var first = Object.keys(bad).filter(function (k) { return bad[k]; })[0];
+    if (first) { document.getElementById(first).focus(); return null; }
+    return { name: name, email: email, company: company, website: site };
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    statusEl.textContent = ""; statusEl.className = "status";
+    var data = validate();
+    if (!data) return;
+
+    // Honeypot: bots fill the hidden field. Pretend success, send nothing.
+    if (form.hp_check.value) { showThanks(); return; }
+
+    var q = new URLSearchParams(location.search);
+    var body = new URLSearchParams({
+      name: data.name, email: data.email, company: data.company, website: data.website,
+      notes: document.getElementById("notes").value.trim().slice(0, 2000),
+      page: location.origin + location.pathname,
+      utm_source: q.get("utm_source") || "", utm_medium: q.get("utm_medium") || "",
+      utm_campaign: q.get("utm_campaign") || "", utm_content: q.get("utm_content") || "",
+      referrer: document.referrer || ""
+    });
+
+    btn.disabled = true; btn.textContent = "Sending…";
+    // no-cors: Apps Script does not send CORS headers; the request still arrives.
+    fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: body })
+      .then(showThanks)
+      .catch(function () {
+        btn.disabled = false; btn.textContent = "Request my audit";
+        statusEl.className = "status error";
+        statusEl.innerHTML = "Something went wrong sending that. Please try again, or email us at <a href=\"mailto:" + MAIL + "\">" + MAIL + "</a>.";
+      });
+  });
+
+  function showThanks() {
+    card.classList.add("done");
+    thanks.focus();
+  }
+})();
+</script>
+</body>
+</html>
