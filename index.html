@@ -23,22 +23,11 @@
   --thumb-bg: #e6eef8;
   --accent: #952727;
   --good: #607549;
+  color-scheme: light;
   --warn: #8a6a1f;
   --font-display: "Open Sauce Sans", "Open Sauce One", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: "Open Sauce Sans", "Open Sauce One", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #141413; --surface: #1b1b19; --ink: #ecebe7; --muted: #9a9992; --line: #34332f; --rule: #ecebe7;
-    --tag-a: #264763; --tag-b: #222a33; --mark: #8fb4dc; --thumb-bg: #1e2833; --accent: #e08a8a; --good: #a3bf86; --warn: #e0be6a;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #141413; --surface: #1b1b19; --ink: #ecebe7; --muted: #9a9992; --line: #34332f; --rule: #ecebe7;
-  --tag-a: #264763; --tag-b: #222a33; --mark: #8fb4dc; --thumb-bg: #1e2833; --accent: #e08a8a; --good: #a3bf86; --warn: #e0be6a;
-  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
