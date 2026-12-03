@@ -27,6 +27,18 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("jsonEscape", (s) => JSON.stringify(String(s == null ? "" : s)));
   eleventyConfig.addFilter("head", (arr, n) => (n < 0 ? arr.slice(n) : arr.slice(0, n)));
   eleventyConfig.addFilter("sortByOrder", (arr) => [...arr].sort((a, b) => (a.data.order || 99) - (b.data.order || 99)));
+  // Split rendered markdown into [{title, html}] at each <h2>
+  eleventyConfig.addFilter("splitSections", (html) =>
+    String(html || "").split(/(?=<h2[ >])/).filter((c) => c.trim()).map((chunk) => {
+      const m = chunk.match(/^<h2[^>]*>([\s\S]*?)<\/h2>/);
+      return { title: m ? m[1] : "", html: m ? chunk.slice(m[0].length) : chunk };
+    })
+  );
+  // Previous and next case study (next wraps around to the first)
+  eleventyConfig.addFilter("neighbors", (list, url) => {
+    const i = list.findIndex((c) => c.url === url);
+    return { prev: i > 0 ? list[i - 1] : null, next: list[(i + 1) % list.length] };
+  });
   eleventyConfig.addFilter("readingTime", (content) => {
     const words = String(content || "").replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean).length;
     return Math.max(1, Math.round(words / 220));

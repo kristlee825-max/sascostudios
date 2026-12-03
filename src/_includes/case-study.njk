@@ -5,50 +5,72 @@ solid: true
 ogType: article
 ---
 {%- set hero = gallery[0] %}
+{%- set sections = content | splitSections %}
+{%- set nb = collections.caseStudies | neighbors(page.url) %}
 <main id="main" class="case">
-  <div class="wrap">
+  <header class="wrap case-head">
     <p class="crumbs"><a href="/case-studies/">Case studies</a> <span aria-hidden="true">/</span> {{ org }}</p>
-    <div class="meta">
-      {% if when %}<span class="when">{{ when }}</span>{% endif %}
-      <span class="tag a">{{ org }}</span><span class="tag b">{{ kind }}</span>
-    </div>
     <h1 class="case-title">{{ title }}</h1>
     <p class="case-lede">{{ description }}</p>
-  </div>
+    <dl class="facts">
+      <div><dt>Company</dt><dd>{{ org }}</dd></div>
+      {% if when %}<div><dt>Timeline</dt><dd>{{ when }}</dd></div>{% endif %}
+      <div><dt>Focus</dt><dd>{{ kind }}</dd></div>
+    </dl>
+  </header>
 
-  <div class="wrap wide">
+  <div class="wrap wide hero-shot">
     {% set item = hero %}{% set idx = 0 %}
     {% include "figure.njk" %}
   </div>
 
-  <div class="wrap case-grid">
-    <aside class="case-aside" aria-label="At a glance">
-      {% include "panel.njk" %}
-    </aside>
-    <article class="prose">
-      {{ content | safe }}
-    </article>
-  </div>
+  <section class="wrap impact" aria-label="Impact">
+    {% include "panel.njk" %}
+  </section>
 
-  {% if gallery.length > 1 %}
-  <div class="wrap wide shots" aria-label="More images">
-    <h2 class="label shots-head">More from this project</h2>
-    {% for item in gallery %}{% if loop.index0 > 0 %}{% set idx = loop.index0 %}
+  {% for sec in sections %}
+  <section class="wrap csec">
+    <div class="csec-text">
+      <h2 class="csec-title">{{ sec.title | safe }}</h2>
+      <div class="prose">{{ sec.html | safe }}</div>
+    </div>
+    {% set img = gallery[loop.index] %}
+    {% if img %}
+    <div class="csec-media">
+      {% set item = img %}{% set idx = loop.index %}
+      {% include "figure.njk" %}
+    </div>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+  {% if gallery.length > sections.length + 1 %}
+  <div class="wrap wide csec-extra">
+    {% for item in gallery %}{% if loop.index0 > sections.length %}{% set idx = loop.index0 %}
       {% include "figure.njk" %}
     {% endif %}{% endfor %}
   </div>
   {% endif %}
-
-  {% set cs = collections.caseStudies %}
-  {% for c in cs %}{% if c.url == page.url %}{% set pos = loop.index0 %}{% endif %}{% endfor %}
-  <nav class="wrap pager" aria-label="More case studies">
-    {% if pos > 0 %}{% set p = cs[pos - 1] %}<a class="prev" href="{{ p.url }}"><span class="label">Previous</span><b>{{ p.data.title }}</b></a>{% else %}<span></span>{% endif %}
-    {% if pos < cs.length - 1 %}{% set n = cs[pos + 1] %}<a class="next" href="{{ n.url }}"><span class="label">Next</span><b>{{ n.data.title }}</b></a>{% endif %}
-  </nav>
 
   <section class="wrap closer">
     <h2 class="big-title">Working through something similar?</h2>
     <p class="sub">Book a discovery call and we'll work out whether, and how, I can help.</p>
     <div class="actions"><a class="btn primary" href="{{ site.booking }}" target="_blank" rel="noopener">Book a discovery call ↗</a><a class="btn" href="/case-studies/">All case studies</a></div>
   </section>
+
+  <aside class="nextcase" aria-label="Next case study">
+    <div class="wrap">
+      <p class="label">Next case study</p>
+      <a class="nextcase-link" href="{{ nb.next.url }}">
+        <div class="nextcase-text">
+          <div class="meta"><span class="tag a">{{ nb.next.data.org }}</span><span class="tag b">{{ nb.next.data.kind }}</span></div>
+          <h2>{{ nb.next.data.title }}</h2>
+          <p>{{ nb.next.data.description }}</p>
+          <span class="read">View case study →</span>
+        </div>
+        <div class="nextcase-img">{% if nb.next.data.gallery[0].src %}<img src="{{ nb.next.data.gallery[0].src }}" alt="" loading="lazy">{% else %}{% thumb nb.next.data.illustration %}{% endif %}</div>
+      </a>
+      {% if nb.prev %}<p class="prevlink"><a href="{{ nb.prev.url }}">← Previous: {{ nb.prev.data.title }}</a></p>{% endif %}
+    </div>
+  </aside>
 </main>
