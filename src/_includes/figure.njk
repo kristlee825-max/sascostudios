@@ -1,0 +1,7 @@
+<figure class="shot">
+  <button type="button" class="slide-open" data-lb data-title="{{ item.title }}" data-caption="{{ item.caption }}" aria-label="View full screen: {{ item.title }}">
+    {% if item.src %}<img src="{{ item.src }}" alt="{{ item.alt or item.title }}" loading="{% if idx == 0 %}eager{% else %}lazy{% endif %}" {% if item.width %}width="{{ item.width }}" height="{{ item.height }}"{% endif %}>{% else %}{% wire item.kind, item.title %}{% endif %}
+    <span class="zoom" aria-hidden="true">⤢</span>
+  </button>
+  <figcaption><b>{{ item.title }}.</b> {{ item.caption }}</figcaption>
+</figure>

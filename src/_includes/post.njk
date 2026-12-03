@@ -1,0 +1,15 @@
+---
+layout: base.njk
+solid: true
+ogType: article
+---
+<main id="main" class="post">
+  <article class="wrap narrow" itemscope itemtype="https://schema.org/Article">
+    <p class="crumbs"><a href="/writing/">Writing</a></p>
+    {% if draft %}<p class="draftflag">Draft: not published. This page is hidden from the live site until you remove <code>draft: true</code>.</p>{% endif %}
+    <h1 class="case-title" itemprop="headline">{{ title }}</h1>
+    <p class="post-meta"><time datetime="{{ date | isoDate }}" itemprop="datePublished">{{ date | readableDate }}</time> · {{ content | readingTime }} min read{% if tags %}{% for t in tags %}{% if t != 'post' %} · <span class="tag b">{{ t }}</span>{% endif %}{% endfor %}{% endif %}</p>
+    <div class="prose single" itemprop="articleBody">{{ content | safe }}</div>
+    <footer class="byline"><b>{{ site.author }}</b> advises B2B and marketplace founders on product and design. <a href="{{ site.booking }}" target="_blank" rel="noopener">Book a discovery call ↗</a></footer>
+  </article>
+</main>

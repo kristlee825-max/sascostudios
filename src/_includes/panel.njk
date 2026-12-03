@@ -1,0 +1,8 @@
+<div class="panel">
+  <div class="ph">{{ panel.head }}</div>
+  {% if panel.stats %}<div class="stats">{% for s in panel.stats %}<div><b>{{ s[0] }}</b><span>{{ s[1] }}</span></div>{% endfor %}</div>{% endif %}
+  {% if panel.big %}<div class="big"><b>{{ panel.big[0] }}</b><span>{{ panel.big[1] }}</span></div>{% endif %}
+  {% if panel.bars %}<div class="bars">{% for b in panel.bars %}<div class="bar"><span>{{ b[0] }}</span><div class="track"><div class="fill" style="width:{{ b[2] }}%"></div></div><span class="val">{{ b[1] }}</span></div>{% endfor %}</div>{% endif %}
+  {% if panel.items %}{% if panel.itemsHead %}<div class="ph">{{ panel.itemsHead }}</div>{% endif %}<div class="items">{% for i in panel.items %}<div class="item"><i>{{ i.i }}</i><div><b>{{ i.t }}</b>{% if i.d %}<span>{{ i.d }}</span>{% endif %}</div></div>{% endfor %}</div>{% endif %}
+  <div class="pf">{{ panel.foot }}</div>
+</div>

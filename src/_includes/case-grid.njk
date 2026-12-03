@@ -1,0 +1,19 @@
+<div class="cgrid">
+{% for c in cases %}
+  <article class="ccard">
+    <a class="ccard-link" href="{{ c.url }}">
+      <div class="ccard-img">
+        {% if c.data.gallery[0].src %}<img src="{{ c.data.gallery[0].src }}" alt="" loading="lazy">{% else %}{% thumb c.data.illustration %}{% endif %}
+      </div>
+      <div class="meta">
+        {% if c.data.when %}<span class="when">{{ c.data.when }}</span>{% endif %}
+        <span class="tag a">{{ c.data.org }}</span><span class="tag b">{{ c.data.kind }}</span>
+      </div>
+      <h3>{{ c.data.title }}</h3>
+      <p class="blurb">{{ c.data.description }}</p>
+      <span class="read">View case study →</span>
+    </a>
+  </article>
+{% endfor %}
+</div>
+<p class="note">Case studies for Diadem's Founder Experience, Admin Experience, design system, and marketing site are still being written.</p>

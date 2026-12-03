@@ -1,0 +1,18 @@
+---
+layout: base.njk
+solid: true
+title: "Case studies"
+description: "Image-led case studies in product and UX design for B2B, fintech and marketplace products, from Diadem Capital, Hum Capital and Gooten."
+permalink: /case-studies/
+breadcrumb: { name: "Case studies", url: "/case-studies/" }
+---
+<main id="main" class="listing">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a></p>
+    <h1 class="case-title">Case studies</h1>
+    <p class="case-lede">Selected product and UX work from Diadem, Hum Capital and Gooten, with the numbers that moved.</p>
+    <hr class="rule">
+    {% set cases = collections.caseStudies %}
+    {% include "case-grid.njk" %}
+  </div>
+</main>

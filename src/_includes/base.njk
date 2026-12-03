@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- set pageTitle = (title + " | " + site.name) if (title and page.url != "/") else (seoTitle or (site.name + " | Fractional product and design leadership")) %}
+{%- set pageDesc = description or site.description %}
+{%- set canonical = (site.url + page.url) %}
+{%- set ogImg = (site.url + (image or site.ogImage)) %}
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDesc }}">
+<link rel="canonical" href="{{ canonical }}">
+{% if noindex %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="index, follow, max-image-preview:large">{% endif %}
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:type" content="{{ ogType or 'website' }}">
+<meta property="og:title" content="{{ title or pageTitle }}">
+<meta property="og:description" content="{{ pageDesc }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ ogImg }}">
+<meta property="og:locale" content="{{ site.locale }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ title or pageTitle }}">
+<meta name="twitter:description" content="{{ pageDesc }}">
+<meta name="twitter:image" content="{{ ogImg }}">
+{% if ogType == 'article' and date %}<meta property="article:published_time" content="{{ date | isoDate }}">{% endif %}
+<meta name="theme-color" content="#f3f2ef">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="{{ site.name }} writing" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sauce+Sans:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+{% if jsonld %}<script type="application/ld+json">{{ jsonld | safe }}</script>{% endif %}
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" }{% if breadcrumb %},
+    { "@type": "ListItem", "position": 2, "name": {{ breadcrumb.name | jsonEscape | safe }}, "item": "{{ site.url }}{{ breadcrumb.url }}" }{% endif %}{% if page.url != "/" and title and breadcrumb %},
+    { "@type": "ListItem", "position": 3, "name": {{ title | jsonEscape | safe }}, "item": "{{ canonical }}" }{% endif %}
+  ]
+}</script>
+</head>
+<body>
+{% include "header.njk" %}
+{{ content | safe }}
+{% include "footer.njk" %}
+{% if lightbox %}<script src="/assets/js/lightbox.js" defer></script>{% endif %}
+</body>
+</html>

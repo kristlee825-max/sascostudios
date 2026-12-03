@@ -1,0 +1,13 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="top{% if solid %} solid{% endif %}">
+  <div class="wrap">
+    <a class="brand" href="/">Sasco Studios<span class="dot">.</span></a>
+    <nav aria-label="Primary">
+      <a href="/#services">Services</a>
+      <a href="/case-studies/"{% if page.url.startsWith('/case-studies') %} aria-current="page"{% endif %}>Case studies</a>
+      {%- if collections.posts.length %}<a href="/writing/"{% if page.url.startsWith('/writing') %} aria-current="page"{% endif %}>Writing</a>{% endif %}
+      <a href="/#team">Team</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>

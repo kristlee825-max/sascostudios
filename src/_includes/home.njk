@@ -1,0 +1,161 @@
+<main id="main">
+  <div class="heroband">
+    <div class="wrap">
+      <h1>{{ site.tagline }}</h1>
+      <p class="cta-title" aria-hidden="true">Work with us.</p>
+      <div class="side">
+        <p>Fractional product and design leadership, project work and founder advisory for B2B and marketplace teams. We have 10+ years building these products, taking startups from MVP to growth stage.</p>
+        <a class="pill" href="{{ site.booking }}" target="_blank" rel="noopener">Let's chat</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap hero">
+    <ul class="proof" aria-label="Highlights">
+      <li><b>95%</b><span>user satisfaction on the redesigned Diadem investor experience</span></li>
+      <li><b>200%+</b><span>year-over-year growth from revenue-generating features at Diadem</span></li>
+      <li><b>$9M+</b><span>raised at Hum Capital using my North Star prototypes</span></li>
+    </ul>
+  </div>
+
+  <section class="block" id="services">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="label">Services</h2></div>
+      <h3 class="big-title">Three ways to work together</h3>
+      <p class="sub">For B2B and marketplace founders, seed to Series B teams, and the product and design leads who work with them.</p>
+      <hr class="rule">
+      <div class="svc-grid">
+        <article class="svc">
+          <span class="tag b">Targeted impact</span>
+          <h3>Project based</h3>
+          <p class="for"><b>For:</b> Founders and product teams with one clear problem to solve and expert input needed fast.</p>
+          <div class="ph">What's included</div>
+          <ul class="plus">
+            <li>UX and conversion audits with fixes ranked by impact</li>
+            <li>Redesign of one high-value flow, such as onboarding or sign-up</li>
+            <li>Journey mapping that ties friction to business KPIs</li>
+            <li>High-fidelity design ready for engineering handoff</li>
+            <li>A written action plan you can run without me</li>
+          </ul>
+          <p class="shape">Short, fixed-scope engagements</p>
+          <a class="btn" href="{{ site.booking }}" target="_blank" rel="noopener">Book a discovery call ↗</a>
+        </article>
+        <article class="svc featured">
+          <span class="tag a">Ongoing leadership</span>
+          <h3>Fractional product + design</h3>
+          <p class="for"><b>For:</b> Startups that need senior product and design leadership without hiring full-time executives yet.</p>
+          <div class="ph">What's included</div>
+          <ul class="plus">
+            <li>Product vision and roadmap tied to revenue goals</li>
+            <li>Product and design hiring, team structure and culture</li>
+            <li>A product-to-development process and design systems that scale</li>
+            <li>A Voice of the Customer research program</li>
+            <li>Regular availability and async support</li>
+          </ul>
+          <p class="shape">Ongoing, month to month</p>
+          <a class="btn primary" href="{{ site.booking }}" target="_blank" rel="noopener">Book a discovery call ↗</a>
+        </article>
+        <article class="svc">
+          <span class="tag b">Founder advisory</span>
+          <h3>1:1 advisory</h3>
+          <p class="for"><b>For:</b> Founders and product or design leads working through a hard call.</p>
+          <div class="ph">What's included</div>
+          <ul class="plus">
+            <li>Review of product, UX and roadmap decisions</li>
+            <li>Advice on hiring your first designers</li>
+            <li>Go-to-market and positioning feedback</li>
+            <li>Critique of work in progress</li>
+            <li>Recurring or one-off sessions</li>
+          </ul>
+          <p class="shape">Sessions that fit your schedule</p>
+          <a class="btn" href="{{ site.booking }}" target="_blank" rel="noopener">Book a discovery call ↗</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="label">Case studies</h2><a class="count" href="/case-studies/">View all {{ collections.caseStudies.length }} →</a></div>
+      <p class="sub">Selected work from Diadem, Hum Capital and Gooten, with the numbers that moved.</p>
+      <hr class="rule">
+      {% set cases = collections.caseStudies %}
+      {% include "case-grid.njk" %}
+    </div>
+  </section>
+
+  {% if collections.posts.length %}
+  <section class="block" id="writing">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="label">Writing</h2><a class="count" href="/writing/">All posts →</a></div>
+      <p class="sub">Notes on product, design and growing B2B and marketplace teams.</p>
+      <hr class="rule">
+      {% set posts = collections.posts | head(3) %}
+      {% include "post-list.njk" %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="block" id="testimonials">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="label">Testimonials</h2><span class="count">3 placeholders</span></div>
+      <p class="sub">What founders and teams say about working together.</p>
+      <hr class="rule">
+      <div class="quotes">
+        <figure class="quote placeholder">
+          <span class="tag b">Placeholder · replace with a real quote</span>
+          <blockquote>Add a short quote about the outcome you drove together on a project.</blockquote>
+          <figcaption><b>Client name</b><span>Title, Company · Project based</span></figcaption>
+        </figure>
+        <figure class="quote placeholder">
+          <span class="tag b">Placeholder · replace with a real quote</span>
+          <blockquote>Add a short quote about what it was like to have you lead design part time.</blockquote>
+          <figcaption><b>Client name</b><span>Title, Company · Fractional product + design</span></figcaption>
+        </figure>
+        <figure class="quote placeholder">
+          <span class="tag b">Placeholder · replace with a real quote</span>
+          <blockquote>Add a short quote about the advice that helped a founder or design lead decide.</blockquote>
+          <figcaption><b>Client name</b><span>Title, Company · 1:1 advisory</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="team">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="label">Team</h2></div>
+      <h3 class="big-title">Who you'll work with</h3>
+      <p class="sub">Product and design leadership from the two leaders who build Diadem Capital's marketplace product together.</p>
+      <hr class="rule">
+      <div class="bios">
+        <article class="bio">
+          <span class="tag a">Design</span>
+          <h3>Krista McDonald</h3>
+          <p class="role-line">Founding product designer, Diadem Capital · Former VP of Design, Hum Capital</p>
+          <p>Since 2024 I've been the founding product designer at Diadem Capital, where I took the Investor, Founder and Admin experiences from MVP to growth stage. I created the product-to-development process, led hiring for the design team, and enabled revenue-generating features that increased year-over-year growth by more than 200%.</p>
+          <p>Before that I was VP of Design at Hum Capital, where I grew design from the ground up and built the North Star prototypes used to raise over $9 million. Earlier, as Chief Experience Officer at Gooten, I led a team of 8 to 12 across product, UX and marketing design.</p>
+          <p class="where"><span class="ph">Where I've led design</span> Diadem Capital · Hum Capital · Gooten · Aliya Financial Technologies</p>
+        </article>
+        <article class="bio placeholder">
+          <span class="tag a">Product</span>
+          <h3>Vijay Rajput</h3>
+          <p class="role-line">Head of Product and CTO, Diadem Capital</p>
+          <p class="todo"><span class="tag b">Placeholder · replace with Vijay's bio</span></p>
+          <p class="muted">Add two short paragraphs: his product and engineering background, what he has built, and how he works with founders and teams.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="label">Contact</h2></div>
+      <h3 class="big-title">Tell me what you're trying to fix</h3>
+      <p class="sub">Book a discovery call to talk through where your product or design team is stuck. We'll work out together which kind of engagement fits, or whether one does.</p>
+      <hr class="rule">
+      <div class="actions">
+        <a class="btn primary" href="{{ site.booking }}" target="_blank" rel="noopener">Book a discovery call ↗</a>
+        <a class="btn" href="{{ site.linkedin }}" target="_blank" rel="noopener">Krista on LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+</main>

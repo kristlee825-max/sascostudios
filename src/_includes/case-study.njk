@@ -1,0 +1,54 @@
+---
+layout: base.njk
+lightbox: true
+solid: true
+ogType: article
+---
+{%- set hero = gallery[0] %}
+<main id="main" class="case">
+  <div class="wrap">
+    <p class="crumbs"><a href="/case-studies/">Case studies</a> <span aria-hidden="true">/</span> {{ org }}</p>
+    <div class="meta">
+      {% if when %}<span class="when">{{ when }}</span>{% endif %}
+      <span class="tag a">{{ org }}</span><span class="tag b">{{ kind }}</span>
+    </div>
+    <h1 class="case-title">{{ title }}</h1>
+    <p class="case-lede">{{ description }}</p>
+  </div>
+
+  <div class="wrap wide">
+    {% set item = hero %}{% set idx = 0 %}
+    {% include "figure.njk" %}
+  </div>
+
+  <div class="wrap case-grid">
+    <aside class="case-aside" aria-label="At a glance">
+      {% include "panel.njk" %}
+    </aside>
+    <article class="prose">
+      {{ content | safe }}
+    </article>
+  </div>
+
+  {% if gallery.length > 1 %}
+  <div class="wrap wide shots" aria-label="More images">
+    <h2 class="label shots-head">More from this project</h2>
+    {% for item in gallery %}{% if loop.index0 > 0 %}{% set idx = loop.index0 %}
+      {% include "figure.njk" %}
+    {% endif %}{% endfor %}
+  </div>
+  {% endif %}
+
+  {% set cs = collections.caseStudies %}
+  {% for c in cs %}{% if c.url == page.url %}{% set pos = loop.index0 %}{% endif %}{% endfor %}
+  <nav class="wrap pager" aria-label="More case studies">
+    {% if pos > 0 %}{% set p = cs[pos - 1] %}<a class="prev" href="{{ p.url }}"><span class="label">Previous</span><b>{{ p.data.title }}</b></a>{% else %}<span></span>{% endif %}
+    {% if pos < cs.length - 1 %}{% set n = cs[pos + 1] %}<a class="next" href="{{ n.url }}"><span class="label">Next</span><b>{{ n.data.title }}</b></a>{% endif %}
+  </nav>
+
+  <section class="wrap closer">
+    <h2 class="big-title">Working through something similar?</h2>
+    <p class="sub">Book a discovery call and we'll work out whether, and how, I can help.</p>
+    <div class="actions"><a class="btn primary" href="{{ site.booking }}" target="_blank" rel="noopener">Book a discovery call ↗</a><a class="btn" href="/case-studies/">All case studies</a></div>
+  </section>
+</main>

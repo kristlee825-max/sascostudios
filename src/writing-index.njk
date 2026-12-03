@@ -1,0 +1,22 @@
+---
+layout: base.njk
+solid: true
+title: "Writing"
+description: "Notes on product, UX and design leadership for B2B and marketplace founders, from Krista McDonald of Sasco Studios."
+permalink: /writing/
+breadcrumb: { name: "Writing", url: "/writing/" }
+---
+<main id="main" class="listing">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a></p>
+    <h1 class="case-title">Writing</h1>
+    <p class="case-lede">Notes on product, design and growing B2B and marketplace teams.</p>
+    <hr class="rule">
+    {% if collections.posts.length %}
+      {% set posts = collections.posts %}
+      {% include "post-list.njk" %}
+    {% else %}
+      <p class="sub">First pieces coming soon.</p>
+    {% endif %}
+  </div>
+</main>

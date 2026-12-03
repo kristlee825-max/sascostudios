@@ -1,0 +1,13 @@
+module.exports = {
+  name: "Sasco Studios",
+  url: process.env.SITE_URL || "https://sascostudios.design",
+  description:
+    "Fractional product and design leadership, project work and founder advisory for B2B and marketplace teams, led by Krista McDonald.",
+  tagline: "Helping B2B and marketplace founders leverage UX to grow.",
+  author: "Krista McDonald",
+  email: "krista@sascostudios.com",
+  booking: "https://calendar.app.google/UBm2XTWw1fUApGvx5",
+  linkedin: "https://www.linkedin.com/in/kristamcdonald/",
+  ogImage: "/assets/img/og-default.png",
+  locale: "en_US",
+};
