@@ -51,11 +51,20 @@ ogType: article
   {% endfor %}
 
   {% if plan.extras.length %}
-  <div class="wrap wide csec-extra">
-    {% for item in plan.extras %}{% set idx = loop.index %}
-      {% include "figure.njk" %}
-    {% endfor %}
-  </div>
+  <section class="wrap wide xcar" aria-roledescription="carousel" aria-label="More screens">
+    <div class="xcar-track" tabindex="0">
+      {% for item in plan.extras %}{% set idx = loop.index %}
+      <div class="xcar-slide">{% include "figure.njk" %}</div>
+      {% endfor %}
+    </div>
+    {% if plan.extras.length > 1 %}
+    <div class="xcar-ctl">
+      <button type="button" class="xcar-prev" aria-label="Previous screen">←</button>
+      <span class="xcar-count" aria-live="polite">1 / {{ plan.extras.length }}</span>
+      <button type="button" class="xcar-next" aria-label="Next screen">→</button>
+    </div>
+    {% endif %}
+  </section>
   {% endif %}
 
   <section class="wrap closer">
