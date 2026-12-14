@@ -34,6 +34,20 @@ module.exports = function (eleventyConfig) {
       return { title: m ? m[1] : "", html: m ? chunk.slice(m[0].length) : chunk };
     })
   );
+  // Decide which gallery image sits under which section (index 0 is the hero).
+  // sectionImages in a case study's front matter lists one gallery index per section (-1 for none).
+  eleventyConfig.addFilter("imagePlan", (gallery, n, sectionImages) => {
+    const g = gallery || [];
+    const map = Array.isArray(sectionImages) ? sectionImages : Array.from({ length: n }, (_, i) => i + 1);
+    const used = new Set([0]);
+    const per = Array.from({ length: n }, (_, i) => {
+      const k = map[i];
+      if (k == null || k < 0 || !g[k]) return null;
+      used.add(k);
+      return g[k];
+    });
+    return { per, extras: g.filter((_, i) => !used.has(i)) };
+  });
   // Previous and next case study (next wraps around to the first)
   eleventyConfig.addFilter("neighbors", (list, url) => {
     const i = list.findIndex((c) => c.url === url);

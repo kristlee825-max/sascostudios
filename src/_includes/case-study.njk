@@ -4,8 +4,9 @@ lightbox: true
 solid: true
 ogType: article
 ---
-{%- set hero = gallery[0] %}
+{%- set hero = gallery[0] if gallery else undefined %}
 {%- set sections = content | splitSections %}
+{%- set plan = gallery | imagePlan(sections.length, sectionImages) %}
 {%- set nb = collections.caseStudies | neighbors(page.url) %}
 <main id="main" class="case">
   <header class="wrap case-head">
@@ -19,22 +20,26 @@ ogType: article
     </dl>
   </header>
 
+  {% if hero %}
   <div class="wrap wide hero-shot">
     {% set item = hero %}{% set idx = 0 %}
     {% include "figure.njk" %}
   </div>
+  {% endif %}
 
+  {% if panel %}
   <section class="wrap impact" aria-label="Impact">
     {% include "panel.njk" %}
   </section>
+  {% endif %}
 
   {% for sec in sections %}
-  <section class="wrap csec">
+  <section class="wrap csec{% if not hero and loop.first %} first{% endif %}">
     <div class="csec-text">
       <h2 class="csec-title">{{ sec.title | safe }}</h2>
       <div class="prose">{{ sec.html | safe }}</div>
     </div>
-    {% set img = gallery[loop.index] %}
+    {% set img = plan.per[loop.index0] %}
     {% if img %}
     <div class="csec-media">
       {% set item = img %}{% set idx = loop.index %}
@@ -44,11 +49,11 @@ ogType: article
   </section>
   {% endfor %}
 
-  {% if gallery.length > sections.length + 1 %}
+  {% if plan.extras.length %}
   <div class="wrap wide csec-extra">
-    {% for item in gallery %}{% if loop.index0 > sections.length %}{% set idx = loop.index0 %}
+    {% for item in plan.extras %}{% set idx = loop.index %}
       {% include "figure.njk" %}
-    {% endif %}{% endfor %}
+    {% endfor %}
   </div>
   {% endif %}
 
@@ -68,7 +73,7 @@ ogType: article
           <p>{{ nb.next.data.description }}</p>
           <span class="read">View case study →</span>
         </div>
-        <div class="nextcase-img">{% if nb.next.data.gallery[0].src %}<img src="{{ nb.next.data.gallery[0].src }}" alt="" loading="lazy">{% else %}{% thumb nb.next.data.illustration %}{% endif %}</div>
+        <div class="nextcase-img">{% set c = nb.next %}{% include "cover.njk" %}</div>
       </a>
       {% if nb.prev %}<p class="prevlink"><a href="{{ nb.prev.url }}">← Previous: {{ nb.prev.data.title }}</a></p>{% endif %}
     </div>

@@ -3,7 +3,7 @@
   <article class="ccard">
     <a class="ccard-link" href="{{ c.url }}">
       <div class="ccard-img">
-        {% if c.data.gallery[0].src %}<img src="{{ c.data.gallery[0].src }}" alt="" loading="lazy">{% else %}{% thumb c.data.illustration %}{% endif %}
+        {% include "cover.njk" %}
       </div>
       <div class="meta">
         {% if c.data.when %}<span class="when">{{ c.data.when }}</span>{% endif %}
@@ -16,4 +16,3 @@
   </article>
 {% endfor %}
 </div>
-<p class="note">Case studies for Diadem's Founder Experience, Admin Experience, design system, and marketing site are still being written.</p>

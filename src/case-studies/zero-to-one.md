@@ -5,7 +5,7 @@ org: "Stealth startup"
 kind: "Consumer fintech"
 when: ""
 tag: "Stealth startup · Consumer fintech"
-order: 6
+order: 7
 illustration: "zero-to-one"
 panel: {"head":"Work in each phase","bars":[["Research and foundation","7 steps",100],["Testing and optimization","4 steps",57],["Growth and enhancement","3 steps",43]],"foot":"Stealth-mode startup · 2 engineers · MVP due in a few months"}
 gallery: [{"title":"Sign up","caption":"Desktop and tablet sign-up built from a customized design system.","kind":"phone","src":""},{"title":"Onboarding","caption":"KYC and onboarding steps shaped for mobile first.","kind":"form","src":""},{"title":"Portfolio recommendations","caption":"Portfolio selection, one of the key flows.","kind":"phone","src":""},{"title":"Customize","caption":"Portfolio management and customization.","kind":"list","src":""}]

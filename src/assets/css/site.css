@@ -99,3 +99,21 @@ a.count:hover { color: var(--ink); text-decoration: underline; }
 .draftflag { background: #fbf1d6; color: var(--warn); padding: 10px 14px; border-radius: 2px; font-size: .92rem; }
 .foot { display: flex; flex-direction: column; gap: 4px; }
 .foot-links a { color: var(--muted); }
+
+/* Real screenshots: keep tall images a readable size */
+.shot.portrait img { max-width: 760px; margin: 0 auto; }
+.shot.tall img { max-width: 600px; margin: 0 auto; }
+.shot.portrait figcaption, .shot.tall figcaption { max-width: 760px; margin-left: auto; margin-right: auto; }
+.shot.tall figcaption { max-width: 600px; }
+.csec-extra { align-items: start; }
+.csec-extra .shot.portrait img, .csec-extra .shot.tall img { max-width: 100%; }
+.csec.first { padding-top: 56px; }
+.ccard-img img { background: var(--tag-b); }
+.noimg { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; aspect-ratio: 16 / 9; padding: 28px; background: var(--mark); color: #fff; }
+.noimg span { font: 500 12px var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--blue, #c4daf4); }
+.noimg b { font: 400 clamp(1.4rem, 2.6vw, 2rem)/1.1 var(--font-display); letter-spacing: -0.02em; }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: .92rem; margin: 0 0 16px; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); min-width: 130px; }
+.prose th { font: 500 12px var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.prose strong { font-weight: 600; }
+.ccard-img img, .nextcase-img img { object-position: top center; }
