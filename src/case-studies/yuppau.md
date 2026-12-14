@@ -3,7 +3,7 @@ title: "Video and website upgrade for YuppaU"
 description: "Marketing videos, information architecture and a brand refresh to give a new academic scheduling startup a credible place to land."
 org: "YuppaU"
 kind: "Brand, video and website"
-when: "2025"
+when: "4 to 5 weeks, 2025"
 tag: "Website, brand, video, information architecture, B2B SaaS, EdTech"
 order: 8
 gallery: []
