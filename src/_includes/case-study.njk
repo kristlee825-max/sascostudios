@@ -18,6 +18,7 @@ ogType: article
       {% if when %}<div><dt>Timeline</dt><dd>{{ when }}</dd></div>{% endif %}
       <div><dt>Focus</dt><dd>{{ kind }}</dd></div>
     </dl>
+    {% if liveUrl %}<p class="live-link"><a class="btn" href="{{ liveUrl }}" target="_blank" rel="noopener">{{ liveLabel or "View the live page" }} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>{% endif %}
   </header>
 
   {% if hero %}

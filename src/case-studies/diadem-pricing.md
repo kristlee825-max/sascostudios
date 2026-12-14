@@ -4,6 +4,8 @@ description: "A pricing page built on progressive disclosure, so each visitor se
 org: "Diadem Capital"
 kind: "Pricing page design"
 when: "2026"
+liveUrl: "https://joindiadem.com/pricing"
+liveLabel: "View the live pricing page"
 tag: "Marketing, design, B2B, software, marketplace"
 order: 2
 sectionImages: [-1, -1, -1, -1]
