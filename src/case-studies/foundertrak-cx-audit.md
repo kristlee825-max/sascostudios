@@ -3,7 +3,7 @@ title: "Foundertrak CX audit"
 description: "Redesigning the journey from sign-up to weekly workshop so more founders register, attend and stay."
 org: "Diadem Capital"
 kind: "CX audit"
-when: ""
+when: "2026"
 tag: "Services, B2B SaaS, webinars, marketing, testing, customer journey, branding"
 order: 1
 sectionImages: [-1, -1, 1, 2, 3, 4, -1]
