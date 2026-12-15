@@ -188,3 +188,12 @@ nav a:hover, .foot-links a:hover, .foot a:hover, .crumbs a:hover, a.count:hover,
 .ccard { transform: none; }
 .ccard:hover, .ccard:focus-within, .ccard:active { transform: rotate(var(--tilt)) translateY(-6px); }
 @media (prefers-reduced-motion: reduce) { .ccard:hover, .ccard:focus-within, .ccard:active { transform: none; } nav a, .btn, .pill, .ctitle h3 { transition: none; } }
+
+/* Team bios */
+.bio-head { display: flex; align-items: center; gap: 22px; }
+.bio-head .avatar { flex: 0 0 auto; width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 3px solid #fdfcf9; box-shadow: var(--card-shadow); }
+.bio-head h3 { margin-top: 8px; }
+.bio-head .role-line { padding-bottom: 0; margin-top: 4px; }
+.bio-link { margin-top: 6px; }
+.bio-link .btn { padding: 10px 20px; }
+@media (max-width: 520px) { .bio-head { flex-direction: column; align-items: flex-start; } }

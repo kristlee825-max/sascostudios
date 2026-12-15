@@ -10,6 +10,7 @@ module.exports = {
   email: "krista@sascostudios.com",
   booking: "https://calendar.app.google/UBm2XTWw1fUApGvx5",
   linkedin: "https://www.linkedin.com/in/kristamcdonald/",
+  linkedinVijay: "https://www.linkedin.com/in/vijaysinghrajput/",
   ogImage: "/assets/img/og-default.png",
   locale: "en_US",
 };
