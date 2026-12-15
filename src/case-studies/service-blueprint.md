@@ -5,7 +5,7 @@ org: "Hum Capital"
 kind: "Customer experience"
 when: "2021–2023"
 tag: "Hum Capital · Customer experience"
-order: 5
+order: 6
 illustration: "service-blueprint"
 panel: {"head":"Teams that put the blueprint to work","items":[{"i":"01","t":"Marketing","d":"Automated messaging for founders who finished every step but couldn't be matched"},{"i":"02","t":"Sales","d":"Updated customer touch points around known gaps"},{"i":"03","t":"People","d":"Onboarding for new product and tech hires"}],"foot":"Hum Capital · inbound and outbound journeys mapped separately"}
 gallery: [{"title":"Company acquisition service map","caption":"The journey for inbound and outbound leads, mapped from customer actions down to backstage work.","kind":"lanes","src":""},{"title":"Customer acquisition gaps","caption":"Places where users were left behind or the experience was frustrating.","kind":"steps","src":""},{"title":"Analytics dashboard","caption":"Drop-off areas that showed where to look first.","kind":"dash","src":""},{"title":"Opportunities","caption":"Gaps turned into improvements tied to business KPIs.","kind":"list","src":""}]

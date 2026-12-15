@@ -5,7 +5,7 @@ org: "Hum Capital"
 kind: "Org and process"
 when: "2021–2023"
 tag: "Hum Capital · Org and process design"
-order: 4
+order: 5
 illustration: "product-process"
 panel: {"head":"Team velocity","big":["+60%","Team velocity after the new process, with design debt significantly reduced"],"items":[{"i":"01","t":"Business analysis"},{"i":"02","t":"Founder ideas"},{"i":"03","t":"User research"}],"itemsHead":"Inputs to the North Star","foot":"Hum Capital · about 100 employees at the time"}
 gallery: [{"title":"Product process, before","caption":"The founder as the bottleneck for product innovation, with research missing from the loop.","kind":"lanes","src":""},{"title":"Product process, with the North Star","caption":"Business analysis, founder ideas and user research feed one evolving vision owned by design.","kind":"loop","src":""}]

@@ -5,7 +5,7 @@ org: "Hum Capital"
 kind: "Vision prototyping"
 when: "2021–2023"
 tag: "Hum Capital · Vision prototyping"
-order: 3
+order: 4
 illustration: "north-star"
 panel: {"head":"Funding closed with the North Star","stats":[["$9M+","Venture funding closed"],["2","Rounds: Series A and Series B"],["1st","Quality of Earnings tool of its kind"]],"foot":"Hum Capital · prototypes shown to investors, from company onboarding to term sheet"}
 gallery: [{"title":"Company sign-up","caption":"The start of the happy path: a private company joins and connects its financial software.","kind":"form","src":""},{"title":"Accounting connection","caption":"Connecting accounting data is what powers the Quality of Earnings analysis.","kind":"list","src":""},{"title":"Dashboard","caption":"The investor-facing view of a company's financial health.","kind":"dash","src":""},{"title":"Live deals","caption":"Investor due diligence leading to a term sheet.","kind":"cards","src":""}]

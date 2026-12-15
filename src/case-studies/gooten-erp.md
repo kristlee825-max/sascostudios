@@ -5,7 +5,7 @@ org: "Gooten"
 kind: "Internal ERP"
 when: "2016–2021"
 tag: "Gooten · Internal ERP design"
-order: 6
+order: 7
 illustration: "gooten-erp"
 panel: {"head":"Three layers of product data","items":[{"i":"01","t":"Manufacturer offerings","d":"SKUs, vendor details, original images"},{"i":"02","t":"Gooten's curated selections","d":"Chosen from each manufacturer"},{"i":"03","t":"Gooten's product catalog","d":"Configurations presented to users"}],"foot":"Gooten · jobs to be done: create, edit, view and manage products"}
 gallery: [{"title":"How might we","caption":"Framing the supply chain team's pain points as opportunities.","kind":"cards","src":""},{"title":"Create product, v1","caption":"The first flow for creating a product, built on Material Design to speed implementation.","kind":"form","src":""},{"title":"Wireframe explorations","caption":"UX explored in wireframes before detailed UI.","kind":"lanes","src":""}]

@@ -5,7 +5,7 @@ org: "YuppaU"
 kind: "Brand, video and website"
 when: "4 to 5 weeks, 2025"
 tag: "Website, brand, video, information architecture, B2B SaaS, EdTech"
-order: 8
+order: 3
 splash: true
 sectionImages: [-1, -1, 2, -1, -1]
 gallery:
