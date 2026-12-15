@@ -155,3 +155,36 @@ a.count:hover { color: var(--ink); text-decoration: underline; }
 .ccard .blurb { margin: 8px 8px 0; font-size: .95rem; }
 @media (prefers-reduced-motion: reduce) { .ccard, .carrow { transition: none; } .ccard:hover { transform: rotate(var(--tilt)); } }
 @media (max-width: 760px) { .cgrid { gap: 52px 0; } }
+
+/* ---- Paper grid, marker highlights, shadows ---- */
+:root { --hl: #f6e8a8; --card-shadow: 0 1px 0 rgba(0,0,0,.03), 0 18px 32px -18px rgba(45,44,44,.35); }
+body { background-image: linear-gradient(rgba(96,117,73,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(96,117,73,.075) 1px, transparent 1px); background-size: 32px 32px; }
+
+/* Tags: organic highlighter marker */
+.tag { position: relative; isolation: isolate; background: none !important; border-radius: 0; padding: 4px 13px; }
+.tag::before { content: ""; position: absolute; inset: 1px -2px; z-index: -1; background: var(--tagc, #c4daf4); border-radius: 48% 10% 42% 14% / 20% 58% 24% 62%; transform: rotate(-1.4deg) skewX(-4deg); }
+.tag.a { --tagc: #c4daf4; }
+.tag.b { --tagc: #f6e8a8; }
+
+/* Single CTA in services */
+.svc-cta { margin: 22px 0 0; }
+.svc-grid { margin-top: 36px; }
+
+/* Card shadows */
+.svc, .quote, .bio { box-shadow: var(--card-shadow); }
+
+/* Hover: marker swipe left to right */
+nav a, .foot-links a, .foot a, .crumbs a, a.count, .plist a h3, .nextcase .read, .ccard .read {
+  background: linear-gradient(var(--hl), var(--hl)) no-repeat 0 90% / 0% 52%; transition: background-size .35s ease; }
+nav a:hover, .foot-links a:hover, .foot a:hover, .crumbs a:hover, a.count:hover, .plist a:hover h3, .nextcase-link:hover .read, .ccard-link:hover .read { background-size: 100% 52%; text-decoration: none; }
+.btn, .pill { background-image: linear-gradient(var(--hl), var(--hl)); background-repeat: no-repeat; background-position: 0 0; background-size: 0% 100%; transition: background-size .4s ease, color .2s ease .1s; }
+.btn:hover, .pill:hover { background-color: transparent; color: var(--mark); background-size: 100% 100%; }
+.btn.primary { background-color: var(--mark); background-image: linear-gradient(#7d9a62, #7d9a62); }
+.btn.primary:hover { background-color: var(--mark); border-color: var(--mark); color: #fff; background-size: 100% 100%; }
+.ctitle h3 { background: linear-gradient(var(--hl), var(--hl)) no-repeat 0 88% / 0% 46%; transition: background-size .4s ease; }
+.ccard-link:hover .ctitle h3 { background-size: 100% 46%; }
+
+/* Polaroids sit straight, tilt on hover, focus or press */
+.ccard { transform: none; }
+.ccard:hover, .ccard:focus-within, .ccard:active { transform: rotate(var(--tilt)) translateY(-6px); }
+@media (prefers-reduced-motion: reduce) { .ccard:hover, .ccard:focus-within, .ccard:active { transform: none; } nav a, .btn, .pill, .ctitle h3 { transition: none; } }
