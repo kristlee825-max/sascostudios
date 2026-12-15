@@ -6,6 +6,7 @@ kind: "Brand, video and website"
 when: "4 to 5 weeks, 2025"
 tag: "Website, brand, video, information architecture, B2B SaaS, EdTech"
 order: 8
+splash: true
 sectionImages: [-1, -1, 2, -1, -1]
 gallery:
   - {"title": "Homepage in context", "caption": "Two homepage directions shown as a cover for the project.", "src": "/assets/img/case-studies/yuppau-cover.webp", "alt": "Two YuppaU homepage designs presented on a blue and orange gradient", "width": 1600, "height": 1600}

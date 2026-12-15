@@ -36,6 +36,7 @@ module.exports = function (eleventyConfig) {
   );
   // Decide which gallery image sits under which section (index 0 is the hero).
   // sectionImages in a case study's front matter lists one gallery index per section (-1 for none).
+  eleventyConfig.addFilter("carouselItems", (gallery, extras, splash) => (!splash && gallery && gallery[0]) ? [gallery[0], ...(extras || [])] : (extras || []));
   eleventyConfig.addFilter("imagePlan", (gallery, n, sectionImages) => {
     const g = gallery || [];
     const map = Array.isArray(sectionImages) ? sectionImages : Array.from({ length: n }, (_, i) => i + 1);

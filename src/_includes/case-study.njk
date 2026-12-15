@@ -23,8 +23,8 @@ ogType: article
 
   {% if hero %}
   <div class="wrap wide hero-shot">
-    {% set item = hero %}{% set idx = 0 %}
-    {% include "figure.njk" %}
+    {% set item = hero %}{% set idx = 0 %}{% set nocap = true %}
+    {% include "figure.njk" %}{% set nocap = false %}
   </div>
   {% endif %}
 
@@ -50,17 +50,18 @@ ogType: article
   </section>
   {% endfor %}
 
-  {% if plan.extras.length %}
+  {% set cars = gallery | carouselItems(plan.extras, splash) %}
+  {% if cars.length %}
   <section class="wrap wide xcar" aria-roledescription="carousel" aria-label="More screens">
     <div class="xcar-track" tabindex="0">
-      {% for item in plan.extras %}{% set idx = loop.index %}
+      {% for item in cars %}{% set idx = loop.index %}
       <div class="xcar-slide">{% include "figure.njk" %}</div>
       {% endfor %}
     </div>
-    {% if plan.extras.length > 1 %}
+    {% if cars.length > 1 %}
     <div class="xcar-ctl">
       <button type="button" class="xcar-prev" aria-label="Previous screen">←</button>
-      <span class="xcar-count" aria-live="polite">1 / {{ plan.extras.length }}</span>
+      <span class="xcar-count" aria-live="polite">1 / {{ cars.length }}</span>
       <button type="button" class="xcar-next" aria-label="Next screen">→</button>
     </div>
     {% endif %}

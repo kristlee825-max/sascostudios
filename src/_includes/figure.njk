@@ -3,5 +3,5 @@
     {% if item.src %}<img src="{{ item.src }}" alt="{{ item.alt or item.title }}" loading="{% if idx == 0 %}eager{% else %}lazy{% endif %}" {% if item.width %}width="{{ item.width }}" height="{{ item.height }}"{% endif %}>{% else %}{% wire item.kind, item.title %}{% endif %}
     <span class="zoom" aria-hidden="true">⤢</span>
   </button>
-  <figcaption><b>{{ item.title }}.</b> {{ item.caption }}</figcaption>
+  {% if not nocap %}<figcaption><b>{{ item.title }}.</b> {{ item.caption }}</figcaption>{% endif %}
 </figure>
