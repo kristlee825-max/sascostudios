@@ -1,7 +1,7 @@
 ---
 title: "A pricing page for transactional B2B"
 description: "A pricing page built on progressive disclosure, so each visitor sees only what matters to them."
-org: "Diadem Capital"
+org: "Diadem"
 kind: "Pricing page design"
 when: "2026"
 liveUrl: "https://joindiadem.com/pricing"

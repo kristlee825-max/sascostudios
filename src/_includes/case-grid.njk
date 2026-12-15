@@ -2,16 +2,14 @@
 {% for c in cases %}
   <article class="ccard">
     <a class="ccard-link" href="{{ c.url }}">
+      <span class="tape" aria-hidden="true"></span>
       <div class="ccard-img">
         {% include "cover.njk" %}
       </div>
-      <div class="meta">
-        {% if c.data.when %}<span class="when">{{ c.data.when }}</span>{% endif %}
-        <span class="tag a">{{ c.data.org }}</span><span class="tag b">{{ c.data.kind }}</span>
-      </div>
-      <h3>{{ c.data.title }}</h3>
+      <p class="ckind">{% if loop.index < 10 %}0{% endif %}{{ loop.index }} / {{ c.data.kind }}</p>
+      <div class="ctitle"><h3>{{ c.data.org }}</h3><span class="carrow" aria-hidden="true">↗</span></div>
+      <p class="csub">{{ c.data.title }}</p>
       <p class="blurb">{{ c.data.description }}</p>
-      <span class="read">View case study →</span>
     </a>
   </article>
 {% endfor %}
