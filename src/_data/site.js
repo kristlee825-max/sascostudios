@@ -1,4 +1,6 @@
 module.exports = {
+  // Set to true to show the Testimonials section on the home page
+  showTestimonials: false,
   name: "Sasco Studios",
   url: process.env.SITE_URL || "https://sascostudios.design",
   description:
