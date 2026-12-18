@@ -1,0 +1,25 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.name }}
+
+> {{ site.description }}
+
+{{ site.name }} is a Connecticut design studio led by {{ site.author }}, with 10+ years of product and UX design experience. It works with B2B and marketplace teams, in person across Fairfield County, Connecticut and remotely everywhere else.
+
+## Services
+
+- [Fractional product and design leadership, project work and founder advisory]({{ site.url }}/#services): three ways to work together. Project based work covers UX and conversion audits, redesigns of one high-value touchpoint, customer experience roadmaps and brand systems. Fractional product and design gives startups senior leadership without a full-time hire. 1:1 advisory supports founders and product or design leads through hard decisions.
+- [UX and customer experience audit for Fairfield County firms]({{ site.url }}/fairfield-county-ux-audit/): a fixed-scope audit of one client-facing experience, with a customer journey map, an accessibility and privacy review, an AI opportunity map, fixes ranked by impact and a 90-day roadmap.
+
+## Case studies
+
+{% for c in collections.caseStudies | sortByOrder -%}
+- [{{ c.data.org }}: {{ c.data.title }}]({{ site.url }}{{ c.url }}): {{ c.data.description }}
+{% endfor %}
+## Contact
+
+- [Contact form]({{ site.url }}/start/)
+- Email: {{ site.email }}
+- [LinkedIn]({{ site.linkedin }})

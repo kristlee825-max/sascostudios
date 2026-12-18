@@ -1,6 +1,6 @@
 ---
 title: "Foundertrak CX audit"
-description: "Redesigning the journey from sign-up to weekly workshop so more founders register, attend and stay."
+description: "Redesigning the journey from sign-up to weekly workshop so more founders register, attend and stay. A welcome-email update drove 10x more webinar attendees."
 org: "Foundertrak"
 kind: "CX audit"
 when: "2026"

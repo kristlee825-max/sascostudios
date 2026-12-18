@@ -1,6 +1,6 @@
 ---
 title: "A service blueprint that connects UX to revenue"
-description: "A service blueprint that tied UX fixes to business KPIs, and was adopted by marketing, sales and people teams."
+description: "A service blueprint that tied UX fixes to business KPIs at Hum Capital, and was adopted by marketing, sales and people teams."
 org: "Hum Capital"
 kind: "Customer experience and service design"
 when: "2021 to 2023"
