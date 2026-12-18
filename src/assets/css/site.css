@@ -227,6 +227,14 @@ nav a:hover, .foot-links a:hover, .foot a:hover, .crumbs a:hover, a.count:hover,
 .fc-aside .btn { margin-top: 6px; }
 .fc-steps li { padding-right: 32px; }
 .fc-steps span strong { color: var(--ink); font-weight: 600; }
+.fc-steps span { max-width: 34ch; font-size: 1.02rem; line-height: 1.45; }
+@media (max-width: 640px) {
+  .fc .fc-steps { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
+  .fc-steps li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0 14px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .fc-steps li:last-child { border-bottom: 0; }
+  .fc-steps b { font-size: 2.2rem; }
+  .fc-steps span { margin-top: 4px; max-width: none; font-size: 1.1rem; color: var(--ink); }
+}
 .fc-towns { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 16px; }
 .fc-towns .tag { font-size: 13px; }
 .fc-faq { margin-top: 8px; max-width: 820px; }

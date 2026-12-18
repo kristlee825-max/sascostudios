@@ -1,6 +1,6 @@
 ---
 title: "A pricing page for transactional B2B"
-description: "A pricing page built on progressive disclosure, so each visitor sees only what matters to them."
+description: "A Diadem pricing page for transactional B2B, built on progressive disclosure so each visitor sees only what matters to them."
 org: "Diadem"
 kind: "Pricing page design"
 when: "2026"
