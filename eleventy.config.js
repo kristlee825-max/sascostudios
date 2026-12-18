@@ -13,6 +13,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/audit");
   eleventyConfig.addPassthroughCopy("src/audit-b");
+  eleventyConfig.addPassthroughCopy("src/start");
   eleventyConfig.addPassthroughCopy({ "src/favicon.svg": "favicon.svg" });
 
   // Placeholder illustrations, used until a real image is set in a case study's front matter

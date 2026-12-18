@@ -8,6 +8,9 @@ module.exports = {
   tagline: "Helping B2B and marketplace founders leverage UX to grow.",
   author: "Krista McDonald",
   email: "krista@sascostudios.com",
+  // Contact form. All "get in touch" calls to action point here.
+  contact: "/start/",
+  // Calendar booking page, no longer linked from the site
   booking: "https://calendar.app.google/UBm2XTWw1fUApGvx5",
   linkedin: "https://www.linkedin.com/in/kristamcdonald/",
   linkedinVijay: "https://www.linkedin.com/in/vijaysinghrajput/",

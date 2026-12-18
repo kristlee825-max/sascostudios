@@ -10,6 +10,6 @@ ogType: article
     <h1 class="case-title" itemprop="headline">{{ title }}</h1>
     <p class="post-meta"><time datetime="{{ date | isoDate }}" itemprop="datePublished">{{ date | readableDate }}</time> · {{ content | readingTime }} min read{% if tags %}{% for t in tags %}{% if t != 'post' %} · <span class="tag b">{{ t }}</span>{% endif %}{% endfor %}{% endif %}</p>
     <div class="prose single" itemprop="articleBody">{{ content | safe }}</div>
-    <footer class="byline"><b>{{ site.author }}</b> advises B2B and marketplace founders on product and design. <a href="{{ site.booking }}" target="_blank" rel="noopener">Book a discovery call ↗</a></footer>
+    <footer class="byline"><b>{{ site.author }}</b> advises B2B and marketplace founders on product and design. <a href="{{ site.contact }}?utm_source=website&amp;utm_medium=cta&amp;utm_content=post-byline">Get in touch →</a></footer>
   </article>
 </main>
