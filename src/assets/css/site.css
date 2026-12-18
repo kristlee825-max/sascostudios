@@ -81,7 +81,7 @@ a.count:hover { color: var(--ink); text-decoration: underline; }
 .prevlink a { color: var(--muted); text-underline-offset: 3px; }
 @media (max-width: 960px) {
   .csec { padding-top: 64px; }
-  .csec-text, .nextcase-link, .csec-extra { grid-template-columns: 1fr; }
+  .csec-text, .nextcase-link, .csec-extra { grid-template-columns: minmax(0, 1fr); }
   .closer { padding-top: 80px; padding-bottom: 64px; }
 }
 
@@ -242,3 +242,7 @@ nav a:hover, .foot-links a:hover, .foot a:hover, .crumbs a:hover, a.count:hover,
 .fc .cgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 28px; }
 .fc .ccard h3 { font-size: clamp(1.6rem, 2.2vw, 2rem); }
 @media (max-width: 960px) { .fc .cgrid { grid-template-columns: 1fr; } }
+
+/* Mobile: keep wide tables inside the column instead of widening the page */
+.csec-text > *, .prose { min-width: 0; }
+.prose table { max-width: 100%; }
