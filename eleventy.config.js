@@ -49,6 +49,8 @@ module.exports = function (eleventyConfig) {
     });
     return { per, extras: g.filter((_, i) => !used.has(i)) };
   });
+  // Pick case studies by file slug, in the order given
+  eleventyConfig.addFilter("pickBySlug", (list, slugs) => slugs.map((s) => list.find((c) => c.fileSlug === s)).filter(Boolean));
   // Previous and next case study (next wraps around to the first)
   eleventyConfig.addFilter("neighbors", (list, url) => {
     const i = list.findIndex((c) => c.url === url);
