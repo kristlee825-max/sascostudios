@@ -175,6 +175,10 @@ input[aria-invalid="true"] { border-color: var(--red); }
       return u.href;
     } catch (e) { return ""; }
   }
+  // The sheet script expects a company value; use the site's domain since the form no longer asks.
+  function companyFromSite(u) {
+    try { return new URL(u).hostname.replace(/^www\./i, ""); } catch (e) { return u; }
+  }
   function setBad(id, bad) {
     var input = document.getElementById(id);
     input.closest(".field").classList.toggle("bad", bad);
@@ -205,10 +209,11 @@ input[aria-invalid="true"] { border-color: var(--red); }
     // Honeypot: bots fill the hidden field. Pretend success, send nothing.
     if (form.hp_check.value) { showThanks(); return; }
 
+    var userNotes = document.getElementById("notes").value.trim();
     var q = new URLSearchParams(location.search);
     var body = new URLSearchParams({
-      name: data.name, email: data.email, company: "", website: data.website,
-      notes: document.getElementById("notes").value.trim().slice(0, 2000),
+      name: data.name, email: data.email, company: companyFromSite(data.website), website: data.website,
+      notes: ("Free 15-minute site review request" + (userNotes ? "\n\n" + userNotes : "")).slice(0, 2000),
       page: location.origin + location.pathname,
       utm_source: q.get("utm_source") || "", utm_medium: q.get("utm_medium") || "",
       utm_campaign: q.get("utm_campaign") || "", utm_content: q.get("utm_content") || "",
