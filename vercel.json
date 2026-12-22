@@ -3,7 +3,7 @@
     {
       "source": "/:path(.*)",
       "has": [{ "type": "host", "value": "(www\\.)?sascostudios\\.design" }],
-      "destination": "https://www.sascostudios.com/:path",
+      "destination": "https://sascostudios.com/:path",
       "permanent": true
     }
   ]

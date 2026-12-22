@@ -2,7 +2,7 @@ module.exports = {
   // Set to true to show the Testimonials section on the home page
   showTestimonials: false,
   name: "Sasco Studios",
-  url: process.env.SITE_URL || "https://www.sascostudios.com",
+  url: process.env.SITE_URL || "https://sascostudios.com",
   description:
     "Fractional product and design leadership, project work and founder advisory for B2B and marketplace teams, led by Krista McDonald.",
   tagline: "Helping B2B and marketplace founders leverage UX to grow.",
