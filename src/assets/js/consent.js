@@ -4,7 +4,10 @@
    - The choice is remembered in localStorage; "Cookie settings" links reopen the notice. */
 (function () {
   "use strict";
-  var GTM_ID = "GTM-TTTDZCKF";
+  // One Tag Manager container per production domain, so each site reports to its own Google Analytics.
+  // Other hosts (Vercel previews, localhost) load nothing.
+  var CONTAINERS = { "sascostudios.design": "GTM-TTTDZCKF", "sascostudios.com": "GTM-WJCRN3J2" };
+  var GTM_ID = CONTAINERS[location.hostname.replace(/^www\./i, "").toLowerCase()] || "";
   var KEY = "sasco-consent";
   var PRIVACY = "/privacy/";
   var gpc = navigator.globalPrivacyControl === true;
@@ -14,7 +17,7 @@
   function write(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
 
   function loadGTM() {
-    if (window.__gtmLoaded) return;
+    if (window.__gtmLoaded || !GTM_ID) return;
     window.__gtmLoaded = true;
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
