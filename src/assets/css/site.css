@@ -257,7 +257,7 @@ nav a:hover, .foot-links a:hover, .foot a:hover, .crumbs a:hover, a.count:hover,
 
 /* Fairfield landing page hero image */
 .fc-hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; align-items: center; }
-.fc-hero-img { display: block; width: 100%; height: auto; justify-self: end; filter: drop-shadow(0 1px 0 rgba(0,0,0,.03)) drop-shadow(0 16px 16px rgba(45,44,44,.22)); }
+.fc-hero-img { display: block; width: 100%; height: auto; justify-self: end; }
 @media (max-width: 960px) { .fc-hero { grid-template-columns: minmax(0, 1fr); gap: 36px; } .fc-hero-img { max-width: 560px; justify-self: start; } }
 
 /* Call to action block: button, reassurance line, and a secondary "how it works" link */
