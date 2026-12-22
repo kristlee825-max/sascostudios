@@ -274,3 +274,5 @@ nav a:hover, .foot-links a:hover, .foot a:hover, .crumbs a:hover, a.count:hover,
   .cta-assure, .cta-more { grid-column: 1; grid-row: auto; }
   .cta-more { justify-self: start; }
 }
+.fc-aside .btn { white-space: nowrap; }
+@media (max-width: 400px) { .fc-aside .btn { padding-left: 14px; padding-right: 14px; letter-spacing: .05em; font-size: .8rem; } }
