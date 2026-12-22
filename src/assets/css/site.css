@@ -259,3 +259,18 @@ nav a:hover, .foot-links a:hover, .foot a:hover, .crumbs a:hover, a.count:hover,
 .fc-hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; align-items: center; }
 .fc-hero-img { display: block; width: 100%; height: auto; justify-self: end; filter: drop-shadow(0 1px 0 rgba(0,0,0,.03)) drop-shadow(0 16px 16px rgba(45,44,44,.22)); }
 @media (max-width: 960px) { .fc-hero { grid-template-columns: minmax(0, 1fr); gap: 36px; } .fc-hero-img { max-width: 560px; justify-self: start; } }
+
+/* Call to action block: button, reassurance line, and a secondary "how it works" link */
+.cta-block { display: grid; grid-template-columns: auto 1fr; column-gap: 28px; row-gap: 14px; align-items: start; margin-top: 28px; }
+.cta-block .btn { grid-column: 1; grid-row: 1; justify-self: start; }
+.cta-assure { grid-column: 1; grid-row: 2; display: flex; gap: 10px; align-items: flex-start; margin: 0; max-width: 34ch; color: var(--muted); font-size: .98rem; line-height: 1.4; }
+.cta-assure svg { flex: 0 0 22px; width: 22px; height: 22px; margin-top: 1px; }
+.cta-more { grid-column: 2; grid-row: 1; align-self: center; justify-self: start; color: var(--mark); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 3px; font-size: 1rem; white-space: nowrap; }
+.cta-more:hover { border-bottom-width: 2px; }
+.contact-main .cta-block { margin-top: 24px; }
+@media (max-width: 640px) {
+  .cta-block { grid-template-columns: 1fr; row-gap: 14px; }
+  .cta-block .btn { justify-self: stretch; text-align: center; }
+  .cta-assure, .cta-more { grid-column: 1; grid-row: auto; }
+  .cta-more { justify-self: start; }
+}
