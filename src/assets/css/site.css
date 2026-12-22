@@ -276,3 +276,18 @@ nav a:hover, .foot-links a:hover, .foot a:hover, .crumbs a:hover, a.count:hover,
 }
 .fc-aside .btn { white-space: nowrap; }
 @media (max-width: 400px) { .fc-aside .btn { padding-left: 14px; padding-right: 14px; letter-spacing: .05em; font-size: .8rem; } }
+
+/* Fairfield hero: more breathing room, one clear action */
+.fc-hero { gap: 64px; padding-top: 12px; }
+.fc-hero .crumbs { margin: 44px 0 40px; }
+.fc-hero .fc-title { margin-top: 0; }
+.fc-hero .case-lede { margin-top: 32px; max-width: 46ch; line-height: 1.5; }
+.fc-hero .cta-block { margin-top: 44px; row-gap: 18px; }
+.fc-hero .cta-assure { font-size: .92rem; }
+.fc .hero-proof, .fc .proof { margin-top: 88px; }
+@media (max-width: 960px) {
+  .fc-hero .crumbs { margin: 32px 0 28px; }
+  .fc-hero .case-lede { margin-top: 24px; }
+  .fc-hero .cta-block { margin-top: 32px; }
+  .fc .proof { margin-top: 64px; }
+}
