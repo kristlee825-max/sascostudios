@@ -2,6 +2,7 @@
 <header class="top{% if solid %} solid{% endif %}">
   <div class="wrap">
     <a class="brand" href="/"><img src="/assets/img/sasco-studios-horizontal.svg" alt="Sasco Studios" width="165" height="30"></a>
+    {%- if not hideNav %}
     <nav aria-label="Primary">
       <a href="/#services">Services</a>
       <a href="/case-studies/"{% if page.url.startsWith('/case-studies') %} aria-current="page"{% endif %}>Case studies</a>
@@ -9,5 +10,6 @@
       <a href="/#team">Team</a>
       <a href="/#contact">Contact</a>
     </nav>
+    {%- endif %}
   </div>
 </header>
